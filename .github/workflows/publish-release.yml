@@ -1,0 +1,45 @@
+name: Publish GitHub Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout release repository
+        uses: actions/checkout@v4
+
+      - name: Create or Update GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          VER="${TAG#v}"
+          NOTES="${VER}/RELEASE_NOTES.md"
+          if [ ! -f "$NOTES" ]; then
+            NOTES="CHANGELOG.md"
+          fi
+          shopt -s nullglob
+          ASSETS=()
+          for f in "${VER}"/*; do
+            if [ -f "$f" ] && [ "$(basename "$f")" != "RELEASE_NOTES.md" ]; then
+              ASSETS+=("$f")
+            fi
+          done
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --title "NexusMC Core $TAG" --notes-file "$NOTES"
+            if [ ${#ASSETS[@]} -gt 0 ]; then
+              gh release upload "$TAG" "${ASSETS[@]}" --clobber
+            fi
+          else
+            gh release create "$TAG" "${ASSETS[@]}" \
+              --title "NexusMC Core $TAG" \
+              --notes-file "$NOTES" \
+              --latest
+          fi
