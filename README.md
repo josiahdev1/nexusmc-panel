@@ -4,7 +4,7 @@ A native desktop server dashboard for hosting **Java Edition (`:25565`) & Bedroc
 
 Available for **Windows**, **macOS (Apple Silicon & Intel)**, and **Linux** — built **100% offline** with zero telemetry tracking.
 
-- **Latest Release:** [`v0.1.2`](https://github.com/josiahdev1/nexusmc-panel/releases)
+- **Latest Release:** [`v0.1.3`](https://github.com/josiahdev1/nexusmc-panel/releases)
 - **Full Changelog:** [CHANGELOG.md](./CHANGELOG.md)
 - **Developed by:** [JosiahDev](https://josiahh.vercel.app/)
 
@@ -30,7 +30,7 @@ Download the latest installer for your operating system from **[GitHub Releases]
 - **Real-Time Telemetry (`Dashboard`):** Live CPU, NVIDIA GPU (load, VRAM, °C temp), System RAM, JVM Heap, Disk, Network I/O, TPS, MSPT, and real Java / Bedrock ping.
 - **Interactive Console (`Console`):** Authentic Minecraft event colors, `/help` command explorer, Tab autocomplete, command history, and join diagnostics.
 - **Minecraft-Style World & Packs Manager (`World & Packs`):**
-  - 6-tab editor (**General**, **Advanced**, **Multiplayer**, **Cheats**, **Resource Packs**, **Worlds**) synced with `server.properties`, `Geyser-Spigot/config.yml`, and `<world>/level.dat`.
+  - 7-tab editor (**General**, **Advanced**, **Multiplayer**, **Cheats**, **Experiments**, **Resource Packs**, **Worlds**) synced with `server.properties`, `Geyser-Spigot/config.yml`, `<world>/level.dat`, and PaperMC `game_rules.dat`.
   - **Zero-Player Safety Lock** prevents accidental edits while players are online.
   - **Worlds Switcher & Auto-Save:** Switch between worlds on disk, create new worlds, and run automatic background `save-all` every 5/10/15/30 minutes.
 - **Complete Server Toolkit:** Organized Java & Bedrock **Whitelist & Bans** (Floodgate XUID support), **Backups** (`.zip` create/restore/delete), **Schedules**, **Startup** JVM parameters, **Plugins** manager, **File Manager**, **Database** inspector, **Activity** log, and **Changelogs**.
