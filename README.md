@@ -4,7 +4,7 @@ A native desktop server dashboard for hosting **Java Edition (`:25565`) & Bedroc
 
 Available for **Windows**, **macOS (Apple Silicon & Intel)**, and **Linux** — built **100% offline** with zero telemetry tracking.
 
-- **Latest Release:** [`v0.1.3`](https://github.com/josiahdev1/nexusmc-panel/releases)
+- **Latest Release:** [`v0.1.4`](https://github.com/josiahdev1/nexusmc-panel/releases)
 - **Full Changelog:** [CHANGELOG.md](./CHANGELOG.md)
 - **Developed by:** [JosiahDev](https://josiahh.vercel.app/)
 
