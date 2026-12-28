@@ -1,0 +1,969 @@
+/* ==========================================================================
+   Minecraft Deepslate & Emerald Release Portal Theme
+   Unlayered standard CSS (overrides Tailwind v4 @layer utilities cleanly)
+   Zero backdrop blur blobs — crisp pixel bevels, fast GPU rendering.
+   ========================================================================== */
+
+:root {
+    --mc-void: #070809;
+    --mc-bg: #111214;
+    --mc-bg-tile: #141618;
+    --mc-surface: #1b1e20;
+    --mc-surface-bar: #16181a;
+    --mc-slot: #131517;
+    --mc-slot-hover: #212528;
+
+    --mc-bevel-light: #353b3f;
+    --mc-bevel-mid: #272b2e;
+    --mc-bevel-dark: #0a0b0c;
+
+    --mc-text: #f1f5f2;
+    --mc-muted: #a9b4ae;
+    --mc-dim: #7f8c86;
+
+    --mc-green: #10b981;
+    --mc-green-bright: #22d396;
+    --mc-green-hi: #6ee7b7;
+    --mc-green-deep: #067a55;
+    --mc-green-lip: #044e37;
+    --mc-green-darktext: #041d14;
+    --mc-green-tint: rgba(16, 185, 129, 0.12);
+
+    --mc-pixel-font: "Pixelify Sans", "Poppins", monospace;
+    --mc-mono-font:
+        "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
+        monospace;
+}
+
+html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+    background: var(--mc-bg);
+}
+
+.mc-body {
+    min-height: 100vh;
+    background-color: var(--mc-bg);
+    color: var(--mc-text);
+    overflow-x: hidden;
+}
+
+/* Crisp subtle deepslate block wall (zero blurry orbs) */
+.mc-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: var(--mc-bg);
+    background-image:
+        linear-gradient(
+            to bottom,
+            rgba(16, 185, 129, 0.045) 0%,
+            transparent 260px
+        ),
+        linear-gradient(
+            to right,
+            rgba(255, 255, 255, 0.022) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0.022) 1px,
+            transparent 1px
+        );
+    background-size:
+        100% 100%,
+        40px 40px,
+        40px 40px;
+}
+
+/* Sticky Launcher Top Bar */
+.mc-header {
+    background: #141618;
+    border-bottom: 2px solid var(--mc-void);
+    box-shadow:
+        inset 0 -1px 0 var(--mc-bevel-mid),
+        0 4px 0 rgba(0, 0, 0, 0.28);
+}
+
+.mc-emerald-strip {
+    height: 4px;
+    width: 100%;
+    background-image: repeating-linear-gradient(
+        90deg,
+        #10b981 0px,
+        #10b981 18px,
+        #0ea572 18px,
+        #0ea572 36px,
+        #34d399 36px,
+        #34d399 48px,
+        #059669 48px,
+        #059669 66px
+    );
+    border-bottom: 1px solid #044e37;
+}
+
+/* Chunky Beveled Emerald Block Mark */
+.mc-logo-block {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    font-family: var(--mc-pixel-font);
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--mc-green-darktext);
+    background: linear-gradient(180deg, #27d396 0%, #10b981 55%, #0ea572 100%);
+    border: 2px solid var(--mc-void);
+    border-radius: 2px;
+    box-shadow:
+        inset 2px 2px 0 rgba(255, 255, 255, 0.4),
+        inset -2px -3px 0 #067a55,
+        0 2px 0 var(--mc-void);
+    transition: transform 0.08s ease;
+}
+
+.group:hover .mc-logo-block {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
+}
+
+.mc-brand-title {
+    font-family: var(--mc-pixel-font);
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.015em;
+    color: #ffffff;
+    text-shadow: 0 2px 0 rgba(0, 0, 0, 0.65);
+}
+
+/* Live Sync Ping Indicator */
+.mc-ping-pill {
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 11px;
+    font-family: var(--mc-mono-font);
+    font-size: 11px;
+    color: #cbd5d0;
+    background: var(--mc-slot);
+    border: 2px solid var(--mc-void);
+    border-radius: 2px;
+    box-shadow:
+        inset 1px 1px 0 rgba(0, 0, 0, 0.6),
+        inset -1px -1px 0 #262b2e;
+}
+
+/* Override app.js circular dot into crisp square pixel status LED */
+#syncDot {
+    width: 8px;
+    height: 8px;
+    border-radius: 0;
+    box-shadow:
+        inset 1px 1px 0 rgba(255, 255, 255, 0.35),
+        0 0 0 1px rgba(0, 0, 0, 0.6);
+}
+
+/* Tactile 3D Minecraft Buttons */
+.mc-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-weight: 600;
+    line-height: 1;
+    border: 2px solid var(--mc-void);
+    border-radius: 2px;
+    cursor: pointer;
+    user-select: none;
+    transition:
+        background-color 0.1s ease,
+        filter 0.1s ease,
+        transform 0.06s ease,
+        box-shadow 0.06s ease;
+}
+
+.mc-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.mc-btn-emerald {
+    background: var(--mc-green);
+    color: var(--mc-green-darktext);
+    box-shadow:
+        inset 0 2px 0 #5eeab8,
+        inset 2px 0 0 #34d399,
+        inset 0 -3px 0 var(--mc-green-deep),
+        0 3px 0 var(--mc-void);
+}
+
+.mc-btn-emerald:hover:not(:disabled) {
+    background: var(--mc-green-bright);
+}
+
+.mc-btn-emerald:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow:
+        inset 0 2px 0 #34d399,
+        inset 0 -1px 0 var(--mc-green-deep),
+        0 1px 0 var(--mc-void);
+}
+
+.mc-btn-hero {
+    padding: 13px 22px;
+    font-family: var(--mc-pixel-font);
+    font-size: 1.06rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    box-shadow:
+        inset 0 3px 0 #6ee7b7,
+        inset 2px 0 0 #34d399,
+        inset 0 -4px 0 var(--mc-green-deep),
+        0 4px 0 var(--mc-void);
+}
+
+.mc-btn-hero:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow:
+        inset 0 2px 0 #34d399,
+        inset 0 -1px 0 var(--mc-green-deep),
+        0 1px 0 var(--mc-void);
+}
+
+.mc-btn-stone {
+    background: #282c30;
+    color: #edf2ef;
+    box-shadow:
+        inset 0 2px 0 #3f464b,
+        inset 1px 0 0 #363c40,
+        inset 0 -2px 0 #17191b,
+        0 2px 0 var(--mc-void);
+}
+
+.mc-btn-stone:hover:not(:disabled) {
+    background: #32373c;
+    color: #ffffff;
+    border-color: var(--mc-void);
+}
+
+.mc-btn-stone:active:not(:disabled) {
+    transform: translateY(1px);
+    box-shadow:
+        inset 0 1px 0 #3a4045,
+        inset 0 -1px 0 #17191b,
+        0 1px 0 var(--mc-void);
+}
+
+/* Main Deepslate Block Panel */
+.mc-panel,
+.glass-card {
+    background: var(--mc-surface);
+    border: 2px solid var(--mc-void);
+    border-radius: 2px;
+    box-shadow:
+        inset 0 2px 0 var(--mc-bevel-light),
+        inset 2px 0 0 #262a2e,
+        inset -2px -2px 0 var(--mc-bevel-dark),
+        0 5px 0 rgba(0, 0, 0, 0.36);
+}
+
+.mc-panel-bar {
+    background: var(--mc-surface-bar);
+    border-bottom: 2px solid var(--mc-void);
+    box-shadow: inset 0 -1px 0 #2c3135;
+}
+
+/* Hero Featured Card */
+.mc-hero {
+    background:
+        linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, transparent 48%),
+        var(--mc-surface);
+}
+
+.mc-hero-grassbar {
+    height: 6px;
+    width: 100%;
+    background-image: repeating-linear-gradient(
+        90deg,
+        #10b981 0px,
+        #10b981 24px,
+        #0ca370 24px,
+        #0ca370 40px,
+        #2cd69b 40px,
+        #2cd69b 52px,
+        #078a5f 52px,
+        #078a5f 72px
+    );
+    border-bottom: 2px solid #044e37;
+}
+
+/* Subtle decorative emerald-ore pixel squares in hero top-right */
+.mc-hero-ore-accent {
+    position: absolute;
+    top: 22px;
+    right: 22px;
+    width: 84px;
+    height: 44px;
+    pointer-events: none;
+    opacity: 0.28;
+    background-image:
+        linear-gradient(#10b981, #10b981), linear-gradient(#34d399, #34d399),
+        linear-gradient(#059669, #059669), linear-gradient(#10b981, #10b981),
+        linear-gradient(#059669, #059669);
+    background-size:
+        8px 8px,
+        6px 6px,
+        10px 10px,
+        6px 6px,
+        8px 8px;
+    background-position:
+        0 6px,
+        24px 0,
+        44px 12px,
+        68px 4px,
+        72px 28px;
+    background-repeat: no-repeat;
+}
+
+.mc-hero-title {
+    font-family: var(--mc-pixel-font);
+    font-size: clamp(2rem, 4.4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: 0.01em;
+    color: #ffffff;
+    text-shadow: 0 3px 0 rgba(0, 0, 0, 0.7);
+}
+
+.mc-section-title {
+    font-family: var(--mc-pixel-font);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.015em;
+    line-height: 1.2;
+    color: #ffffff;
+    text-shadow: 0 2px 0 rgba(0, 0, 0, 0.55);
+}
+
+.mc-head-notch {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+  flex-shrink: 0;
+    background: var(--mc-green);
+    border: 2px solid var(--mc-void);
+    box-shadow:
+        inset 1px 1px 0 #6ee7b7,
+        0 1px 0 rgba(0, 0, 0, 0.5);
+}
+
+.mc-inline-pixel {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: var(--mc-green);
+    flex-shrink: 0;
+}
+
+.mc-micro-label {
+    font-family: var(--mc-mono-font);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mc-dim);
+}
+
+/* Badges / Tags */
+.mc-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    font-family: var(--mc-mono-font);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.3;
+    border: 2px solid var(--mc-void);
+    border-radius: 2px;
+}
+
+.mc-tag-emerald {
+    background: #0d2b21;
+    color: #5eeab8;
+    box-shadow:
+        inset 0 1px 0 #10b981,
+        inset 0 -1px 0 #065f46;
+}
+
+.mc-tag-stone {
+    background: #252a2e;
+    color: #d6dfd9;
+    box-shadow:
+        inset 0 1px 0 #3f464b,
+        inset 0 -1px 0 #141618;
+}
+
+/* Recessed Inventory Container & Slots */
+.mc-slot-panel {
+    background: #141618;
+    border: 2px solid var(--mc-void);
+    border-radius: 2px;
+    box-shadow:
+        inset 2px 2px 0 rgba(0, 0, 0, 0.65),
+        inset -2px -2px 0 #2b3034;
+}
+
+.mc-slot {
+    background: #1b1e21;
+    border: 2px solid var(--mc-void);
+    border-radius: 2px;
+    box-shadow:
+        inset 1px 1px 0 #2c3136,
+        inset -1px -1px 0 rgba(0, 0, 0, 0.55);
+}
+
+/* Custom Pixel-Sharp Select */
+.mc-select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 9px 34px 9px 11px;
+    font-family: var(--mc-mono-font);
+    font-size: 12px;
+    font-weight: 500;
+    color: #f1f5f2;
+    background-color: #101214;
+    background-image:
+        linear-gradient(45deg, transparent 50%, #10b981 50%),
+        linear-gradient(135deg, #10b981 50%, transparent 50%);
+    background-position:
+        calc(100% - 16px) 52%,
+        calc(100% - 11px) 52%;
+    background-size:
+        5px 5px,
+        5px 5px;
+    background-repeat: no-repeat;
+    border: 2px solid var(--mc-void);
+    border-radius: 2px;
+    box-shadow:
+        inset 2px 2px 0 rgba(0, 0, 0, 0.65),
+        inset -1px -1px 0 #31363a;
+    outline: none;
+    cursor: pointer;
+}
+
+.mc-select:focus {
+    border-color: var(--mc-green);
+}
+
+/* Status Banner (updated dynamically by app.js) */
+#statusBanner {
+    border-radius: 2px;
+    border-width: 2px;
+    font-family: var(--mc-mono-font);
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+}
+
+/* ==========================================================================
+   Dynamic Platform Cards (restyling markup injected by app.js)
+   ========================================================================== */
+#osGrid article.glass-card {
+    position: relative;
+    border-radius: 2px;
+    padding: 18px;
+}
+
+#osGrid article.os-card-recommended {
+    border-color: var(--mc-green);
+    box-shadow:
+        inset 0 3px 0 #34d399,
+        inset 2px 0 0 rgba(16, 185, 129, 0.25),
+        inset -2px -2px 0 var(--mc-bevel-dark),
+        0 5px 0 #044e37;
+}
+
+#osGrid article .text-sm.font-semibold {
+    font-family: var(--mc-pixel-font);
+    font-size: 1.08rem;
+    letter-spacing: 0.015em;
+}
+
+/* "Detected" badge inside card header */
+#osGrid article span.rounded-full {
+    border-radius: 2px;
+    border: 2px solid var(--mc-void);
+    background: #0d2b21;
+    color: #5eeab8;
+    font-family: var(--mc-mono-font);
+    font-size: 9px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    box-shadow: inset 0 1px 0 #10b981;
+}
+
+/* Individual asset slot inside each platform card */
+#osGrid article > div:last-child > div {
+    background: var(--mc-slot);
+    border: 2px solid var(--mc-void);
+    border-radius: 2px;
+    box-shadow:
+        inset 2px 2px 0 rgba(0, 0, 0, 0.55),
+        inset -1px -1px 0 #2b3034;
+    transition:
+        border-color 0.12s ease,
+        background-color 0.12s ease;
+}
+
+#osGrid article > div:last-child > div:hover {
+    background: var(--mc-slot-hover);
+    border-color: #10b981;
+}
+
+/* Download button inside platform card */
+#osGrid article a[href] {
+    border-radius: 2px;
+    border: 2px solid var(--mc-void);
+    background: var(--mc-green);
+    color: var(--mc-green-darktext);
+    font-weight: 700;
+    box-shadow:
+        inset 0 2px 0 #5eeab8,
+        inset 0 -2px 0 var(--mc-green-deep),
+        0 2px 0 var(--mc-void);
+    transition:
+        background-color 0.1s ease,
+        transform 0.06s ease;
+}
+
+#osGrid article a[href]:hover {
+    background: var(--mc-green-bright);
+    color: var(--mc-green-darktext);
+}
+
+#osGrid article a[href]:active {
+    transform: translateY(1px);
+    box-shadow:
+        inset 0 1px 0 #34d399,
+        0 1px 0 var(--mc-void);
+}
+
+/* SHA copy button inside platform card */
+#osGrid article button[data-copy-sha] {
+    border-radius: 2px;
+    border: 2px solid var(--mc-void);
+    background: #282c30;
+    color: #dfe7e2;
+    box-shadow:
+        inset 0 1px 0 #42494f,
+        inset 0 -2px 0 #15181a,
+        0 2px 0 var(--mc-void);
+}
+
+#osGrid article button[data-copy-sha]:hover {
+    background: #33393e;
+    color: #6ee7b7;
+}
+
+/* Empty platform dashed slot */
+#osGrid article .border-dashed {
+    border: 2px dashed #2e3438;
+    border-radius: 2px;
+    background: #131517;
+    box-shadow: none;
+}
+
+/* ==========================================================================
+   Install Guide Tabs & Recessed Step Cards
+   ========================================================================== */
+.mc-tablist {
+    background: #101214;
+    border: 2px solid var(--mc-void);
+    border-radius: 2px;
+    padding: 2px;
+    gap: 2px;
+    box-shadow: inset 1px 1px 0 rgba(0, 0, 0, 0.7);
+}
+
+.guide-tab {
+    font-family: var(--mc-pixel-font);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #9aa7a1;
+    border: 2px solid transparent;
+    border-radius: 1px;
+    cursor: pointer;
+    transition:
+        color 0.1s ease,
+        background-color 0.1s ease;
+}
+
+.guide-tab:hover {
+    color: #ffffff;
+    background: #202427;
+}
+
+.guide-tab.active {
+    background: var(--mc-green);
+    color: var(--mc-green-darktext);
+    border-color: var(--mc-void);
+    box-shadow:
+        inset 0 2px 0 #6ee7b7,
+        inset 0 -2px 0 var(--mc-green-deep);
+}
+
+.guide-panel {
+    display: none;
+}
+
+.guide-panel.active {
+    display: grid;
+}
+
+.guide-panel > div {
+    background: var(--mc-slot);
+    border: 2px solid var(--mc-void);
+    border-radius: 2px;
+    box-shadow:
+        inset 0 2px 0 #2b3034,
+        inset 2px 0 0 rgba(255, 255, 255, 0.03),
+        inset -1px -1px 0 rgba(0, 0, 0, 0.55);
+}
+
+.guide-panel > div > div:first-child {
+    font-family: var(--mc-pixel-font);
+    font-size: 0.96rem;
+    letter-spacing: 0.01em;
+    color: #6ee7b7;
+}
+
+.guide-panel code:not(.guide-code) {
+    font-family: var(--mc-mono-font);
+    font-size: 0.78em;
+    padding: 1px 5px;
+    border-radius: 2px;
+    background: #23282b;
+    border: 1px solid #343b40;
+    color: #f1f5f2;
+    word-break: break-all;
+}
+
+.guide-code {
+    font-family: var(--mc-mono-font);
+    font-size: 0.72rem;
+    line-height: 1.5;
+    padding: 0.45rem 0.65rem;
+    border-radius: 2px;
+    border: 2px solid var(--mc-void);
+    background: #0d0f11;
+    color: #6ee7b7;
+    box-shadow: inset 2px 2px 0 rgba(0, 0, 0, 0.6);
+    word-break: break-all;
+}
+
+/* ==========================================================================
+   Release Notes Markdown (Minecraft Changelog Style)
+   ========================================================================== */
+.release-md h1,
+.release-md h2,
+.release-md h3,
+.release-md h4 {
+    font-family: var(--mc-pixel-font);
+    color: #f8faf8;
+    font-weight: 700;
+    line-height: 1.28;
+    margin: 1.25rem 0 0.5rem;
+}
+
+.release-md > :first-child {
+    margin-top: 0;
+}
+
+.release-md h1,
+.release-md h2 {
+    font-size: 1.15rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 2px solid #262b2f;
+}
+
+.release-md h3 {
+    display: inline-block;
+    font-family: var(--mc-mono-font);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #5eeab8;
+    background: #0d2b21;
+    border: 2px solid var(--mc-void);
+    padding: 2px 8px;
+    box-shadow: inset 0 1px 0 #10b981;
+}
+
+.release-md h4 {
+    font-size: 0.96rem;
+}
+
+.release-md p {
+    margin-bottom: 0.7rem;
+    color: #cbd5d0;
+    line-height: 1.65;
+}
+
+.release-md ul {
+    list-style: none;
+    margin: 0.45rem 0 0.95rem;
+    padding-left: 0;
+}
+
+.release-md ul li {
+    position: relative;
+    padding-left: 1.15rem;
+    margin: 0.4rem 0;
+    color: #cbd5d0;
+    line-height: 1.58;
+}
+
+.release-md ul li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.58em;
+    width: 6px;
+    height: 6px;
+    background: var(--mc-green);
+    border: 1px solid #044e37;
+}
+
+.release-md ol {
+    list-style: decimal;
+    margin: 0.45rem 0 0.95rem;
+    padding-left: 1.4rem;
+}
+
+.release-md ol li {
+    margin: 0.4rem 0;
+    color: #cbd5d0;
+    line-height: 1.58;
+}
+
+.release-md li > ul,
+.release-md li > ol {
+    margin: 0.35rem 0 0.45rem;
+}
+
+.release-md li > ul li::before {
+    background: #3f4a45;
+    border-color: #202523;
+}
+
+.release-md strong {
+    color: #f8faf8;
+    font-weight: 600;
+}
+
+.release-md em {
+    color: #dde6e1;
+}
+
+.release-md code {
+    font-family: var(--mc-mono-font);
+    font-size: 0.8em;
+    padding: 0.1rem 0.38rem;
+    border-radius: 2px;
+    background: #23282c;
+    border: 1px solid #343b40;
+    color: #e6f2ec;
+    word-break: break-word;
+}
+
+.release-md pre {
+    overflow-x: auto;
+    padding: 0.85rem 1rem;
+    margin: 0.75rem 0;
+    border-radius: 2px;
+    border: 2px solid var(--mc-void);
+    background: #0d0f11;
+    box-shadow: inset 2px 2px 0 rgba(0, 0, 0, 0.6);
+}
+
+.release-md pre code {
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #6ee7b7;
+    font-size: 0.78rem;
+}
+
+.release-md a {
+    color: #34d399;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.release-md hr {
+    border: none;
+    border-top: 2px solid #262b2f;
+    margin: 1rem 0;
+}
+
+/* ==========================================================================
+   All Assets Table
+   ========================================================================== */
+.mc-table thead tr {
+    border-bottom: 2px solid var(--mc-void);
+    background: #131517;
+}
+
+.mc-table th {
+    font-family: var(--mc-mono-font);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #8f9c96;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.mc-table tbody tr {
+    background: #181b1d;
+    border-bottom: 1px solid #262a2d;
+    transition: background-color 0.1s ease;
+}
+
+.mc-table tbody tr:nth-child(even) {
+    background: #151719;
+}
+
+.mc-table tbody tr:hover {
+    background: #202528;
+    box-shadow: inset 3px 0 0 var(--mc-green);
+}
+
+.mc-table td {
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.mc-table tbody a[href] {
+    border-radius: 2px;
+    border: 2px solid var(--mc-void);
+    background: #282c30;
+    color: #edf2ef;
+    font-weight: 600;
+    box-shadow:
+        inset 0 1px 0 #42494f,
+        inset 0 -2px 0 #15181a;
+}
+
+.mc-table tbody a[href]:hover {
+    background: var(--mc-green);
+    color: var(--mc-green-darktext);
+    box-shadow:
+        inset 0 1px 0 #6ee7b7,
+        inset 0 -2px 0 var(--mc-green-deep);
+}
+
+/* Footer */
+.mc-footer {
+    background: #141618;
+    border-top: 2px solid var(--mc-void);
+    box-shadow: inset 0 1px 0 #2b3034;
+}
+
+/* Minecraft Advancement-Style Toast */
+.mc-toast {
+    padding: 10px 16px 10px 14px;
+    font-family: var(--mc-mono-font);
+    font-size: 12px;
+    font-weight: 600;
+    color: #f1f5f2;
+    background: #1c1f22;
+    border: 2px solid var(--mc-void);
+    border-left: 5px solid var(--mc-green);
+    border-radius: 2px;
+    box-shadow:
+        inset 0 2px 0 #353b3f,
+        inset 0 -2px 0 #0d0f11,
+        0 6px 0 rgba(0, 0, 0, 0.45);
+    transition:
+        opacity 0.16s ease,
+        transform 0.16s ease;
+}
+
+.toast-visible {
+    opacity: 1 !important;
+    transform: translateX(-50%) translateY(0) !important;
+}
+
+/* Crisp Pixel Skeleton Loader */
+.skeleton {
+    position: relative;
+    overflow: hidden;
+    background: #222629;
+    border-radius: 2px;
+}
+
+.skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(16, 185, 129, 0.12),
+        transparent
+    );
+    animation: shimmer 1.2s infinite;
+}
+
+@keyframes shimmer {
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+.spin {
+    animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Custom Blocky Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #101214;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #2e3438;
+    border: 2px solid #101214;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--mc-green);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    .skeleton::after,
+    .spin {
+        animation: none;
+    }
+    .mc-btn,
+    .mc-toast {
+        transition: none;
+    }
+}
