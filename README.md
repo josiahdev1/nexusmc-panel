@@ -2,6 +2,17 @@
   <img src="./ui/public/og-image.png" alt="NexusMC Core — Java & Bedrock Server Panel" width="100%" />
 </p>
 
+# NexusMC Core
+
+A native desktop server dashboard for hosting **Java Edition (`:25565`) & Bedrock Edition (`:19132`) Cross-Play Minecraft** servers using **PaperMC 26.x + Geyser-Spigot (NetherNet) + Floodgate + ViaVersion + Playit.gg**.
+
+Available for **Windows**, **macOS (Apple Silicon & Intel)**, and **Linux** — built **100% offline** with zero telemetry tracking.
+
+- **Download Portal:** [nexusmc-core.vercel.app](https://nexusmc-core.vercel.app)
+- **Latest Release:** [`v0.1.4`](https://github.com/josiahdev1/nexusmc-panel/releases)
+- **Full Changelog:** [CHANGELOG.md](./CHANGELOG.md)
+- **Developed by:** [JosiahDev](https://josiahh.vercel.app/)
+
 ## App Showcase
 
 > *Preview below uses sample demo data.*
@@ -9,15 +20,6 @@
 <p align="center">
   <img src="./ui/public/app-showcase.webp" alt="NexusMC Core Desktop Dashboard Showcase" width="100%" />
 </p>
-# NexusMC Core
-
-A native desktop server dashboard for hosting **Java Edition (`:25565`) & Bedrock Edition (`:19132`) Cross-Play Minecraft** servers using **PaperMC 26.x + Geyser-Spigot (NetherNet) + Floodgate + ViaVersion + Playit.gg**.
-
-Available for **Windows**, **macOS (Apple Silicon & Intel)**, and **Linux** — built **100% offline** with zero telemetry tracking.
-
-- **Latest Release:** [`v0.1.4`](https://github.com/josiahdev1/nexusmc-panel/releases)
-- **Full Changelog:** [CHANGELOG.md](./CHANGELOG.md)
-- **Developed by:** [JosiahDev](https://josiahh.vercel.app/)
 
 ---
 
