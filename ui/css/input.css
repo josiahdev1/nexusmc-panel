@@ -1,6 +1,6 @@
 @import "tailwindcss" source(none);
-@source "./index.html";
-@source "./app.js";
+@source "../index.html";
+@source "../js/app.js";
 
 @theme {
                 --font-sans:

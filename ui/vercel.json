@@ -1,16 +1,28 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "cleanUrls": true,
-  "installCommand": "",
-  "buildCommand": "",
-  "outputDirectory": ".",
-  "headers": [
-    {
-      "source": "/(.*)",
-      "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
-      ]
-    }
-  ]
+    "$schema":  "https://openapi.vercel.sh/vercel.json",
+    "cleanUrls":  true,
+    "installCommand":  "",
+    "buildCommand":  "",
+    "headers":  [
+                    {
+                        "source":  "/(.*)",
+                        "headers":  [
+                                        {
+                                            "key":  "X-Content-Type-Options",
+                                            "value":  "nosniff"
+                                        },
+                                        {
+                                            "key":  "Referrer-Policy",
+                                            "value":  "strict-origin-when-cross-origin"
+                                        }
+                                    ]
+                    }
+                ],
+    "outputDirectory":  ".",
+    "rewrites":  [
+                     {
+                         "source":  "/favicon.ico",
+                         "destination":  "/public/favicon.ico"
+                     }
+                 ]
 }

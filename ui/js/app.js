@@ -355,7 +355,8 @@
       : state.repoInfo?.name || fallbackName;
 
     const initial = displayName.charAt(0).toUpperCase() || "•";
-    $("brandMark").textContent = initial;
+    const bm = $("brandMark");
+    if (bm && !bm.querySelector("img")) bm.textContent = initial;
     $("brandName").textContent = displayName;
     $("brandSub").textContent = REPO || "GitHub Releases";
     document.title = `${displayName} — Downloads & Releases`;
