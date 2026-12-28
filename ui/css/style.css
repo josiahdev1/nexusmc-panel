@@ -992,3 +992,19 @@ html {
   object-fit: contain;
   border-radius: 1px;
 }
+
+/* Highlight flash when live download counts increase */
+@keyframes dlBump {
+  0% {
+    color: #6ee7b7;
+    background-color: rgba(16, 185, 129, 0.22);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.dl-bump {
+  animation: dlBump 1.1s ease-out;
+  border-radius: 2px;
+}

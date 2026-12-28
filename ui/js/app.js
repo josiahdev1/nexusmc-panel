@@ -441,7 +441,7 @@
                             : ""
                         }
                       </div>
-                      <span class="font-mono text-[10px] text-slate-500">${esc(formatNumber(asset.download_count))} dl</span>
+                      <span data-dl-card="${esc(asset.name)}" class="font-mono text-[10px] text-slate-500">${esc(formatNumber(asset.download_count))} dl</span>
                     </div>
                   </div>`;
               })
@@ -567,7 +567,7 @@
                   : `<span class="text-slate-600">—</span>`
               }
             </td>
-            <td class="py-2.5 pr-4 font-mono text-[11px] text-slate-400 whitespace-nowrap">${esc(formatNumber(asset.download_count))}</td>
+            <td data-dl-row="${esc(asset.name)}" class="py-2.5 pr-4 font-mono text-[11px] text-slate-400 whitespace-nowrap">${esc(formatNumber(asset.download_count))}</td>
             <td class="py-2.5 text-right whitespace-nowrap">
               <a href="${esc(safeUrl(asset.browser_download_url))}" class="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] font-medium text-slate-200 transition hover:border-brand/40 hover:bg-brand/15 hover:text-emerald-300">Download</a>
             </td>
@@ -883,5 +883,139 @@
     }
   }
 
+  const LIVE_POLL_MS = 30 * 1000;
+  let liveTimer = null;
+  let proxyAvailable = null;
+
+  function bumpEl(el) {
+    if (!el) return;
+    el.classList.remove("dl-bump");
+    void el.offsetWidth;
+    el.classList.add("dl-bump");
+  }
+
+  function patchDownloadCounts(nextReleases) {
+    const prevRel = state.releases.find((r) => r.tag_name === state.selectedTag);
+    const nextRel = nextReleases.find((r) => r.tag_name === state.selectedTag);
+    state.releases = nextReleases;
+
+    const existing = loadJson(CACHE_KEY, {}) || {};
+    saveJson(CACHE_KEY, {
+      ...existing,
+      releases: nextReleases,
+      fetchedAt: Date.now(),
+    });
+
+    if (!nextRel) return;
+
+    const prevMap = new Map();
+    if (prevRel && Array.isArray(prevRel.assets)) {
+      for (const a of prevRel.assets) prevMap.set(a.name, Number(a.download_count) || 0);
+    }
+    const prevTotal = prevRel && Array.isArray(prevRel.assets)
+      ? prevRel.assets.reduce((sum, a) => sum + (Number(a.download_count) || 0), 0)
+      : -1;
+
+    const nextAssets = Array.isArray(nextRel.assets) ? nextRel.assets : [];
+    const nextMap = new Map();
+    let nextTotal = 0;
+    for (const a of nextAssets) {
+      const count = Number(a.download_count) || 0;
+      nextMap.set(a.name, count);
+      nextTotal += count;
+    }
+
+    const totalEl = $("statDownloads");
+    if (totalEl) {
+      totalEl.textContent = formatNumber(nextTotal);
+      if (prevTotal >= 0 && nextTotal > prevTotal) bumpEl(totalEl);
+    }
+
+    document.querySelectorAll("[data-dl-card]").forEach((el) => {
+      const name = el.dataset.dlCard;
+      if (!nextMap.has(name)) return;
+      const val = nextMap.get(name);
+      el.textContent = formatNumber(val) + " dl";
+      if (prevMap.has(name) && val > prevMap.get(name)) bumpEl(el);
+    });
+
+    document.querySelectorAll("[data-dl-row]").forEach((el) => {
+      const name = el.dataset.dlRow;
+      if (!nextMap.has(name)) return;
+      const val = nextMap.get(name);
+      el.textContent = formatNumber(val);
+      if (prevMap.has(name) && val > prevMap.get(name)) bumpEl(el);
+    });
+  }
+
+  async function pollLiveCounts() {
+    if (document.hidden || state.loading || !REPO || proxyAvailable === false) return;
+    if (REPO.toLowerCase() !== (document.body?.dataset?.repo || "").trim().toLowerCase()) return;
+
+    try {
+      const res = await fetch("/api/releases?repo=" + encodeURIComponent(REPO), {
+        cache: "no-store",
+      });
+      if (res.status === 404) {
+        // Running on a plain static server (e.g. python http.server) without Vercel Functions
+        proxyAvailable = false;
+        stopLivePolling();
+        return;
+      }
+      if (!res.ok) return;
+
+      proxyAvailable = true;
+      const data = await res.json();
+      const nextReleases = Array.isArray(data.releases) ? data.releases : [];
+      if (!nextReleases.length) return;
+
+      const hadEmpty = state.releases.length === 0;
+      const prevTags = state.releases.map((r) => r.tag_name).join(",");
+      const nextTags = nextReleases.map((r) => r.tag_name).join(",");
+
+      if (hadEmpty || prevTags !== nextTags) {
+        state.releases = nextReleases;
+        if (!state.selectedTag || !nextReleases.some((r) => r.tag_name === state.selectedTag)) {
+          const full = nextReleases.find((r) => !r.prerelease);
+          state.selectedTag = full ? full.tag_name : nextReleases[0].tag_name;
+        }
+        const existing = loadJson(CACHE_KEY, {}) || {};
+        saveJson(CACHE_KEY, { ...existing, releases: nextReleases, fetchedAt: Date.now() });
+        hideError();
+        setBanner(null, "");
+        renderHeader();
+        renderSelectedRelease();
+      } else {
+        patchDownloadCounts(nextReleases);
+      }
+
+      const t = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      setSyncState("live", "Live • " + t);
+    } catch {
+      // Silent retry on next interval
+    }
+  }
+
+  function stopLivePolling() {
+    if (liveTimer) {
+      clearInterval(liveTimer);
+      liveTimer = null;
+    }
+  }
+
+  function startLivePolling() {
+    const isLocalStatic = ["localhost", "127.0.0.1", ""].includes(location.hostname);
+    if (isLocalStatic) return;
+
+    setTimeout(pollLiveCounts, 2500);
+    if (!liveTimer) {
+      liveTimer = setInterval(pollLiveCounts, LIVE_POLL_MS);
+    }
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) pollLiveCounts();
+    });
+  }
+
   init();
+  startLivePolling();
 })();
