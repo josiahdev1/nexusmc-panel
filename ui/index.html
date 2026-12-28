@@ -1,12 +1,13 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en" class="dark">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexusMC Core — Java &amp; Bedrock Server Panel Downloads</title>
   <meta name="description" content="Download NexusMC Core for Windows, Linux, and macOS. Manage Java &amp; Bedrock Minecraft servers, worlds, backups, tunnels, and player rosters from one dashboard." />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#111214" />
-  <link rel="canonical" href="https://nexusmc-core.vercel.app/" />
+
   <link rel="icon" href="./public/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="./public/favicon-32x32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./public/apple-touch-icon.png" />
@@ -15,11 +16,10 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="NexusMC Core" />
   <meta property="og:locale" content="en_US" />
-  <meta property="og:url" content="https://nexusmc-core.vercel.app/" />
   <meta property="og:title" content="NexusMC Core — Download for Windows, Linux &amp; macOS" />
   <meta property="og:description" content="Download NexusMC Core for Windows, Linux, and macOS. Manage Java &amp; Bedrock Minecraft servers, worlds, backups, tunnels, and player rosters from one dashboard." />
-  <meta property="og:image" content="https://nexusmc-core.vercel.app/public/og-image.png" />
-  <meta property="og:image:secure_url" content="https://nexusmc-core.vercel.app/public/og-image.png" />
+  <meta property="og:image" content="./public/og-image.png" />
+  <meta property="og:image:secure_url" content="./public/og-image.png" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -29,564 +29,266 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="NexusMC Core — Download for Windows, Linux &amp; macOS" />
   <meta name="twitter:description" content="Download NexusMC Core for Windows, Linux, and macOS. Manage Java &amp; Bedrock Minecraft servers, worlds, backups, tunnels, and player rosters from one dashboard." />
-  <meta name="twitter:image" content="https://nexusmc-core.vercel.app/public/og-image.png" />
+  <meta name="twitter:image" content="./public/og-image.png" />
   <meta name="twitter:image:alt" content="NexusMC Core — Java &amp; Bedrock Host" />
-        <title>NexusMC Core — Java &amp; Bedrock Server Panel Downloads</title>
 
-        <link rel="preconnect" href="https://api.github.com" crossorigin />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link
-            href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Pixelify+Sans:wght@600;700&family=Poppins:wght@400;500;600&display=swap"
-            rel="stylesheet"
-        />
+  <link rel="preconnect" href="https://api.github.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Pixelify+Sans:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
 
-<link rel="stylesheet" href="./css/tailwind.css" />
+  <link rel="stylesheet" href="./css/tailwind.css" />
   <link rel="stylesheet" href="./css/style.css" />
-        <script defer src="./js/app.js"></script>
-    </head>
-    <body
-        data-repo="josiahdev1/nexusmc-panel"
-        class="mc-body font-sans antialiased"
-    >
-        <!-- Subtle Deepslate Block Grid Backdrop (no blur blobs) -->
-        <div class="mc-backdrop" aria-hidden="true"></div>
+  <script defer src="./js/app.js"></script>
+</head>
+<body data-repo="josiahdev1/nexusmc-panel" class="mc-body font-sans antialiased">
+  <div class="mc-backdrop" aria-hidden="true"></div>
 
-        <!-- Top Pixel Emerald Trim + Header -->
-        <header class="mc-header sticky top-0 z-40">
-            <div class="mc-emerald-strip" aria-hidden="true"></div>
-            <div
-                class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6"
-            >
-                <a href="#top" class="flex min-w-0 items-center gap-3 group">
-                    <div id="brandMark" class="mc-logo-block mc-logo-has-img shrink-0"><img src="./public/logo.png" alt="NexusMC Core logo" width="38" height="38" class="mc-logo-img" decoding="async" /></div>
-                    <div class="min-w-0 leading-tight">
-                        <div id="brandName" class="mc-brand-title truncate">
-                            Loading…
-                        </div>
-                        <div
-                            id="brandSub"
-                            class="truncate font-mono text-[11px] text-[#8f9c96]"
-                        >
-                            GitHub Releases
-                        </div>
-                    </div>
+  <!-- Header -->
+  <header class="mc-header sticky top-0 z-40">
+    <div class="mc-emerald-strip" aria-hidden="true"></div>
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+      <a href="#top" class="flex min-w-0 items-center gap-3 group">
+        <div id="brandMark" class="mc-logo-block mc-logo-has-img shrink-0">
+          <img src="./public/logo.png" alt="NexusMC Core logo" width="38" height="38" class="mc-logo-img" decoding="async" />
+        </div>
+        <div class="min-w-0 leading-tight">
+          <div id="brandName" class="mc-brand-title truncate">Loading…</div>
+          <div id="brandSub" class="truncate font-mono text-[11px] text-[#8f9c96]">GitHub Releases</div>
+        </div>
+      </a>
+
+      <nav class="flex items-center gap-2" aria-label="Release actions">
+        <span class="mc-ping-pill hidden sm:inline-flex" aria-live="polite">
+          <span id="syncDot" class="h-1.5 w-1.5 rounded-full"></span>
+          <span id="syncText">Connecting…</span>
+        </span>
+        <button id="refreshBtn" type="button" title="Sync latest releases from GitHub" class="mc-btn mc-btn-stone h-9 px-3 text-xs">
+          <svg id="refreshIcon" class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+          <span class="hidden sm:inline">Refresh</span>
+        </button>
+        <a id="repoLink" href="#" target="_blank" rel="noopener noreferrer" class="mc-btn mc-btn-stone h-9 px-3 text-xs">
+          <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.95 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.62-2.81 5.64-5.48 5.94.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .5Z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="mx-auto flex max-w-6xl flex-col gap-7 px-4 py-8 sm:px-6 sm:py-10">
+    <!-- Status / Error Banner -->
+    <div id="statusBanner" class="hidden" role="status"></div>
+
+    <!-- Error Empty State -->
+    <section id="errorState" class="hidden mc-panel p-8 text-center">
+      <div class="mx-auto mb-3 inline-flex h-10 w-10 items-center justify-center border-2 border-[#070809] bg-[#3a2323] font-mono text-lg font-bold text-rose-300">!</div>
+      <h1 class="mc-section-title text-xl text-white">Unable to load releases</h1>
+      <p id="errorMessage" class="mx-auto mt-2 max-w-lg text-sm text-[#a9b4ae]"></p>
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <button id="retryBtn" type="button" class="mc-btn mc-btn-emerald px-5 py-2.5 text-sm">Try Again</button>
+        <a id="fallbackReleasesLink" href="#" target="_blank" rel="noopener noreferrer" class="mc-btn mc-btn-stone px-4 py-2.5 text-sm">Open GitHub Releases</a>
+      </div>
+    </section>
+
+    <div id="mainContent" class="flex flex-col gap-8">
+      <!-- Featured Release / Launcher Hero (with embedded App Showcase) -->
+      <section class="mc-panel mc-hero relative overflow-hidden">
+        <div class="mc-hero-grassbar" aria-hidden="true"></div>
+        <div class="mc-hero-ore-accent" aria-hidden="true"></div>
+
+        <div class="relative z-10 p-6 sm:p-8">
+          <div class="mc-hero-grid">
+            <div>
+              <div class="mb-4 flex flex-wrap items-center gap-2">
+                <span id="heroVersionBadge" class="mc-tag mc-tag-emerald min-w-16 justify-center">—</span>
+                <span id="heroLatestBadge" class="hidden mc-tag mc-tag-stone"></span>
+                <span id="heroDateBadge" class="font-mono text-[11px] text-[#8f9c96]">—</span>
+              </div>
+
+              <h1 id="heroTitle" class="mc-hero-title">
+                <span class="skeleton inline-block h-10 w-72"></span>
+              </h1>
+
+              <p id="heroDesc" class="mt-3 max-w-xl text-sm leading-relaxed text-[#b7c2bc]">
+                <span class="skeleton inline-block h-4 w-full max-w-md"></span>
+              </p>
+
+              <div class="mt-6 flex flex-wrap items-center gap-3">
+                <a id="primaryDownloadBtn" href="#" class="mc-btn mc-btn-emerald mc-btn-hero pointer-events-none opacity-70">
+                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg>
+                  <span id="primaryDownloadText">Loading installer…</span>
                 </a>
+                <a id="ghReleaseBtn" href="#" target="_blank" rel="noopener noreferrer" class="mc-btn mc-btn-stone px-4 py-3 text-sm">
+                  <span>View on GitHub</span>
+                  <svg class="h-3.5 w-3.5 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></svg>
+                </a>
+              </div>
 
-                <nav
-                    class="flex items-center gap-2"
-                    aria-label="Release actions"
-                >
-                    <span
-                        class="mc-ping-pill hidden sm:inline-flex"
-                        aria-live="polite"
-                    >
-                        <span
-                            id="syncDot"
-                            class="h-1.5 w-1.5 rounded-full"
-                        ></span>
-                        <span id="syncText">Connecting…</span>
-                    </span>
-                    <button
-                        id="refreshBtn"
-                        type="button"
-                        title="Sync latest releases from GitHub"
-                        class="mc-btn mc-btn-stone h-9 px-3 text-xs"
-                    >
-                        <svg
-                            id="refreshIcon"
-                            class="h-3.5 w-3.5 shrink-0"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="2.2"
-                            stroke-linecap="square"
-                            stroke-linejoin="miter"
-                            aria-hidden="true"
-                        >
-                            <path d="M21 12a9 9 0 1 1-2.64-6.36" />
-                            <path d="M21 3v6h-6" />
-                        </svg>
-                        <span class="hidden sm:inline">Refresh</span>
-                    </button>
-                    <a
-                        id="repoLink"
-                        href="#"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="mc-btn mc-btn-stone h-9 px-3 text-xs"
-                    >
-                        <svg
-                            class="h-4 w-4 shrink-0"
-                            viewBox="0 0 24 24"
-                            fill="currentColor"
-                            aria-hidden="true"
-                        >
-                            <path
-                                d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.95 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.62-2.81 5.64-5.48 5.94.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .5Z"
-                            />
-                        </svg>
-                        <span>GitHub</span>
-                    </a>
-                </nav>
+              <p id="primaryHint" class="mt-4 flex items-center gap-2 font-mono text-[11px] text-[#8f9c96]">
+                <span class="mc-inline-pixel" aria-hidden="true"></span>
+                <span>Detecting OS and fetching release assets…</span>
+              </p>
             </div>
-        </header>
 
-        <main
-            id="top"
-            class="mx-auto flex max-w-6xl flex-col gap-7 px-4 py-8 sm:px-6 sm:py-10"
-        >
-            <!-- Status / Error Banner -->
-            <div id="statusBanner" class="hidden" role="status"></div>
+            <aside class="mc-slot-panel p-4">
+              <label for="releaseSelect" class="mc-micro-label block">Release Version</label>
+              <select id="releaseSelect" disabled class="mc-select mt-2 w-full disabled:opacity-60">
+                <option>Loading releases…</option>
+              </select>
 
-            <!-- Error Empty State (shown only when cache is empty and fetch fails) -->
-            <section id="errorState" class="hidden mc-panel p-8 text-center">
-                <div
-                    class="mx-auto mb-3 inline-flex h-10 w-10 items-center justify-center border-2 border-[#070809] bg-[#3a2323] font-mono text-lg font-bold text-rose-300"
-                >
-                    !
+              <div class="mt-3 grid grid-cols-2 gap-2.5">
+                <div class="mc-slot p-3">
+                  <div class="mc-micro-label">Assets</div>
+                  <div id="statAssets" class="mt-1 font-mono text-sm font-semibold text-[#f1f5f2]">—</div>
                 </div>
-                <h1 class="mc-section-title text-xl text-white">
-                    Unable to load releases
-                </h1>
-                <p
-                    id="errorMessage"
-                    class="mx-auto mt-2 max-w-lg text-sm text-[#a9b4ae]"
-                ></p>
-                <div
-                    class="mt-6 flex flex-wrap items-center justify-center gap-3"
-                >
-                    <button
-                        id="retryBtn"
-                        type="button"
-                        class="mc-btn mc-btn-emerald px-5 py-2.5 text-sm"
-                    >
-                        Try Again
-                    </button>
-                    <a
-                        id="fallbackReleasesLink"
-                        href="#"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="mc-btn mc-btn-stone px-4 py-2.5 text-sm"
-                        >Open GitHub Releases</a
-                    >
+                <div class="mc-slot p-3">
+                  <div class="mc-micro-label">Commit / Ref</div>
+                  <div id="statRef" class="mt-1 truncate font-mono text-sm font-semibold text-[#f1f5f2]">—</div>
                 </div>
-            </section>
+                <div class="mc-slot p-3">
+                  <div class="mc-micro-label">Published</div>
+                  <div id="statDate" class="mt-1 font-mono text-xs font-medium text-[#d8e2dc]">—</div>
+                </div>
+                <div class="mc-slot p-3">
+                  <div class="mc-micro-label">Downloads</div>
+                  <div id="statDownloads" class="mt-1 font-mono text-sm font-semibold text-[#34d399]">—</div>
+                </div>
+              </div>
 
-            <div id="mainContent" class="flex flex-col gap-8">
-                <!-- Featured Release / Launcher Hero -->
-                <section class="mc-panel mc-hero relative overflow-hidden">
-                    <div class="mc-hero-grassbar" aria-hidden="true"></div>
-                    <div class="mc-hero-ore-accent" aria-hidden="true"></div>
+              <div class="mt-3 flex items-center justify-between gap-2 border-t border-[#2d3236] pt-3 text-[11px] text-[#8f9c96]">
+                <span class="truncate">By <a id="statPublisher" href="#" target="_blank" rel="noopener noreferrer" class="font-medium text-[#e4ece7] hover:text-[#34d399] hover:underline">—</a></span>
+                <a href="#all-assets" class="shrink-0 font-mono font-semibold text-[#34d399] hover:underline">All files ↓</a>
+              </div>
+            </aside>
+          </div>
 
-                    <div
-                        class="relative z-10 grid items-center gap-7 p-6 sm:p-8 lg:grid-cols-[1.45fr_0.92fr]"
-                    >
-                        <div>
-                            <div class="mb-4 flex flex-wrap items-center gap-2">
-                                <span
-                                    id="heroVersionBadge"
-                                    class="mc-tag mc-tag-emerald min-w-16 justify-center"
-                                    >—</span
-                                >
-                                <span
-                                    id="heroLatestBadge"
-                                    class="hidden mc-tag mc-tag-stone"
-                                ></span>
-                                <span
-                                    id="heroDateBadge"
-                                    class="font-mono text-[11px] text-[#8f9c96]"
-                                    >—</span
-                                >
-                            </div>
-
-                            <h1 id="heroTitle" class="mc-hero-title">
-                                <span
-                                    class="skeleton inline-block h-10 w-72"
-                                ></span>
-                            </h1>
-
-                            <p
-                                id="heroDesc"
-                                class="mt-3 max-w-xl text-sm leading-relaxed text-[#b7c2bc]"
-                            >
-                                <span
-                                    class="skeleton inline-block h-4 w-full max-w-md"
-                                ></span>
-                            </p>
-
-                            <div class="mt-6 flex flex-wrap items-center gap-3">
-                                <a
-                                    id="primaryDownloadBtn"
-                                    href="#"
-                                    class="mc-btn mc-btn-emerald mc-btn-hero pointer-events-none opacity-70"
-                                >
-                                    <svg
-                                        class="h-4 w-4 shrink-0"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="2.6"
-                                        stroke-linecap="square"
-                                        stroke-linejoin="miter"
-                                        aria-hidden="true"
-                                    >
-                                        <path d="M12 3v12" />
-                                        <path d="m7 10 5 5 5-5" />
-                                        <path d="M4 20h16" />
-                                    </svg>
-                                    <span id="primaryDownloadText"
-                                        >Loading installer…</span
-                                    >
-                                </a>
-                                <a
-                                    id="ghReleaseBtn"
-                                    href="#"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    class="mc-btn mc-btn-stone px-4 py-3 text-sm"
-                                >
-                                    <span>View on GitHub</span>
-                                    <svg
-                                        class="h-3.5 w-3.5 opacity-80"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        stroke-width="2.2"
-                                        stroke-linecap="square"
-                                        stroke-linejoin="miter"
-                                        aria-hidden="true"
-                                    >
-                                        <path d="M15 3h6v6" />
-                                        <path d="M10 14 21 3" />
-                                        <path
-                                            d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"
-                                        />
-                                    </svg>
-                                </a>
-                            </div>
-
-                            <p
-                                id="primaryHint"
-                                class="mt-4 flex items-center gap-2 font-mono text-[11px] text-[#8f9c96]"
-                            >
-                                <span
-                                    class="mc-inline-pixel"
-                                    aria-hidden="true"
-                                ></span>
-                                <span
-                                    >Detecting OS and fetching release
-                                    assets…</span
-                                >
-                            </p>
-                        </div>
-
-                        <!-- Inventory-Style Release Selector & Stats -->
-                        <aside class="mc-slot-panel p-4">
-                            <label
-                                for="releaseSelect"
-                                class="mc-micro-label block"
-                                >Release Version</label
-                            >
-                            <select
-                                id="releaseSelect"
-                                disabled
-                                class="mc-select mt-2 w-full disabled:opacity-60"
-                            >
-                                <option>Loading releases…</option>
-                            </select>
-
-                            <div class="mt-3 grid grid-cols-2 gap-2.5">
-                                <div class="mc-slot p-3">
-                                    <div class="mc-micro-label">Assets</div>
-                                    <div
-                                        id="statAssets"
-                                        class="mt-1 font-mono text-sm font-semibold text-[#f1f5f2]"
-                                    >
-                                        —
-                                    </div>
-                                </div>
-                                <div class="mc-slot p-3">
-                                    <div class="mc-micro-label">
-                                        Commit / Ref
-                                    </div>
-                                    <div
-                                        id="statRef"
-                                        class="mt-1 truncate font-mono text-sm font-semibold text-[#f1f5f2]"
-                                    >
-                                        —
-                                    </div>
-                                </div>
-                                <div class="mc-slot p-3">
-                                    <div class="mc-micro-label">Published</div>
-                                    <div
-                                        id="statDate"
-                                        class="mt-1 font-mono text-xs font-medium text-[#d8e2dc]"
-                                    >
-                                        —
-                                    </div>
-                                </div>
-                                <div class="mc-slot p-3">
-                                    <div class="mc-micro-label">Downloads</div>
-                                    <div
-                                        id="statDownloads"
-                                        class="mt-1 font-mono text-sm font-semibold text-[#34d399]"
-                                    >
-                                        —
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div
-                                class="mt-3 flex items-center justify-between gap-2 border-t border-[#2d3236] pt-3 text-[11px] text-[#8f9c96]"
-                            >
-                                <span class="truncate"
-                                    >By
-                                    <a
-                                        id="statPublisher"
-                                        href="#"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        class="font-medium text-[#e4ece7] hover:text-[#34d399] hover:underline"
-                                        >—</a
-                                    ></span
-                                >
-                                <a
-                                    href="#all-assets"
-                                    class="shrink-0 font-mono font-semibold text-[#34d399] hover:underline"
-                                    >All files ↓</a
-                                >
-                            </div>
-                        </aside>
-                    </div>
-                </section>
-
-                <!-- Platform Downloads -->
-                <section aria-labelledby="downloadsHeading">
-                    <div
-                        class="mc-section-head mb-4 flex flex-wrap items-end justify-between gap-2"
-                    >
-                        <div class="flex items-center gap-2.5">
-                            <span
-                                class="mc-head-notch"
-                                aria-hidden="true"
-                            ></span>
-                            <h2 id="downloadsHeading" class="mc-section-title">
-                                Choose Your Platform
-                            </h2>
-                        </div>
-                        <span class="font-mono text-[11px] text-[#8f9c96]"
-                            >Direct GitHub CDN links &bull; SHA-256
-                            verified</span
-                        >
-                    </div>
-
-                    <div id="osGrid" class="grid gap-4 md:grid-cols-3">
-                        <div class="glass-card skeleton h-56"></div>
-                        <div class="glass-card skeleton h-56"></div>
-                        <div class="glass-card skeleton h-56"></div>
-                    </div>
-                </section>
-
-                <!-- Patch Notes -->
-                <section class="mc-panel overflow-hidden">
-                    <div
-                        class="mc-panel-bar flex flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-6"
-                    >
-                        <div class="flex items-start gap-2.5">
-                            <span
-                                class="mc-head-notch mt-1.5"
-                                aria-hidden="true"
-                            ></span>
-                            <div>
-                                <h2 id="notesTitle" class="mc-section-title">
-                                    Release Notes
-                                </h2>
-                                <p
-                                    id="notesSub"
-                                    class="font-mono text-[11px] text-[#8f9c96]"
-                                >
-                                    Loaded dynamically from GitHub Releases
-                                </p>
-                            </div>
-                        </div>
-                        <button
-                            id="copyNotesLinkBtn"
-                            type="button"
-                            class="mc-btn mc-btn-stone px-3 py-1.5 text-xs"
-                        >
-                            Copy Release Link
-                        </button>
-                    </div>
-                    <div class="p-5 sm:p-6">
-                        <div
-                            id="notesBody"
-                            class="release-md text-sm text-[#cbd5d0]"
-                        >
-                            <div class="skeleton mb-2.5 h-4 w-2/3"></div>
-                            <div class="skeleton mb-2.5 h-4 w-5/6"></div>
-                            <div class="skeleton h-4 w-1/2"></div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Quick Install Guide -->
-                <section class="mc-panel overflow-hidden">
-                    <div
-                        class="mc-panel-bar flex flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-6"
-                    >
-                        <div class="flex items-start gap-2.5">
-                            <span
-                                class="mc-head-notch mt-1.5"
-                                aria-hidden="true"
-                            ></span>
-                            <div>
-                                <h2 class="mc-section-title">
-                                    Quick Install Guide
-                                </h2>
-                                <p class="font-mono text-[11px] text-[#8f9c96]">
-                                    Commands match the selected release
-                                </p>
-                            </div>
-                        </div>
-                        <div
-                            role="tablist"
-                            aria-label="Operating system install guide"
-                            class="mc-tablist inline-flex"
-                        >
-                            <button
-                                type="button"
-                                role="tab"
-                                data-guide="windows"
-                                aria-selected="true"
-                                class="guide-tab active px-3.5 py-1.5 text-xs font-medium"
-                            >
-                                Windows
-                            </button>
-                            <button
-                                type="button"
-                                role="tab"
-                                data-guide="linux"
-                                aria-selected="false"
-                                class="guide-tab px-3.5 py-1.5 text-xs font-medium"
-                            >
-                                Linux
-                            </button>
-                            <button
-                                type="button"
-                                role="tab"
-                                data-guide="macos"
-                                aria-selected="false"
-                                class="guide-tab px-3.5 py-1.5 text-xs font-medium"
-                            >
-                                macOS
-                            </button>
-                        </div>
-                    </div>
-                    <div class="p-5 sm:p-6">
-                        <div
-                            id="guide-windows"
-                            class="guide-panel active grid gap-3 sm:grid-cols-3"
-                        ></div>
-                        <div
-                            id="guide-linux"
-                            class="guide-panel grid gap-3 sm:grid-cols-3"
-                        ></div>
-                        <div
-                            id="guide-macos"
-                            class="guide-panel grid gap-3 sm:grid-cols-3"
-                        ></div>
-                    </div>
-                </section>
-
-                <!-- All Release Assets & Source Code -->
-                <section id="all-assets" class="mc-panel overflow-hidden">
-                    <div
-                        class="mc-panel-bar flex flex-wrap items-center justify-between gap-2 px-5 py-4 sm:px-6"
-                    >
-                        <div class="flex items-start gap-2.5">
-                            <span
-                                class="mc-head-notch mt-1.5"
-                                aria-hidden="true"
-                            ></span>
-                            <div>
-                                <h2 class="mc-section-title">
-                                    All Assets &amp; Source Code
-                                </h2>
-                                <p class="font-mono text-[11px] text-[#8f9c96]">
-                                    Full file index mirroring the GitHub Release
-                                </p>
-                            </div>
-                        </div>
-                        <span id="allAssetsCount" class="mc-tag mc-tag-stone"
-                            >—</span
-                        >
-                    </div>
-
-                    <div class="overflow-x-auto px-5 py-4 sm:px-6">
-                        <table
-                            class="mc-table w-full min-w-[660px] border-collapse text-left text-xs"
-                        >
-                            <thead>
-                                <tr>
-                                    <th class="py-2.5 pr-4">File</th>
-                                    <th class="py-2.5 pr-4">Platform</th>
-                                    <th class="py-2.5 pr-4">Size</th>
-                                    <th class="py-2.5 pr-4">SHA-256</th>
-                                    <th class="py-2.5 pr-4">Downloads</th>
-                                    <th class="py-2.5 text-right">Action</th>
-                                </tr>
-                            </thead>
-                            <tbody id="assetsTableBody"></tbody>
-                        </table>
-                    </div>
-                </section>
+          <!-- Embedded App Showcase -->
+          <div class="mc-hero-showcase">
+            <div class="mc-hero-showcase-bar">
+              <div class="flex items-center gap-2 font-mono text-[11px] text-[#cbd5d0]">
+                <span class="mc-inline-pixel" aria-hidden="true"></span>
+                <span>Dashboard preview &bull; sample demo data</span>
+              </div>
+              <span class="mc-tag mc-tag-stone">Desktop UI</span>
             </div>
-        </main>
-
-        <footer class="mc-footer mt-4 py-6 text-xs text-[#8f9c96]">
-            <div
-                class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 sm:px-6"
-            >
-                <div id="footerCopy" class="font-mono text-[11px]">
-                    Live GitHub Releases mirror
-                </div>
-                <div class="flex flex-wrap gap-5 font-medium">
-                    <a
-                        id="footerReleases"
-                        href="#"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="transition hover:text-[#34d399]"
-                        >Releases</a
-                    >
-                    <a
-                        id="footerRepo"
-                        href="#"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="transition hover:text-[#34d399]"
-                        >Repository</a
-                    >
-                    <a
-                        id="footerIssues"
-                        href="#"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="transition hover:text-[#34d399]"
-                        >Issues</a
-                    >
-                </div>
+            <div class="mc-showcase-frame">
+              <img
+                src="./public/app-showcase.webp"
+                alt="NexusMC Core Desktop Dashboard Showcase"
+                decoding="async"
+              />
             </div>
-        </footer>
+          </div>
+        </div>
+      </section>
 
-        <!-- Advancement-Style Toast Notification -->
-        <div
-            id="toast"
-            class="mc-toast pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 translate-y-4 opacity-0"
-            role="status"
-            aria-live="polite"
-        ></div>
-    </body>
+      <!-- Platform Downloads -->
+      <section aria-labelledby="downloadsHeading">
+        <div class="mc-section-head mb-4 flex flex-wrap items-end justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="mc-head-notch" aria-hidden="true"></span>
+            <h2 id="downloadsHeading" class="mc-section-title">Choose Your Platform</h2>
+          </div>
+          <span class="font-mono text-[11px] text-[#8f9c96]">Direct GitHub CDN links &bull; SHA-256 verified</span>
+        </div>
+
+        <div id="osGrid" class="grid gap-4 md:grid-cols-3">
+          <div class="glass-card skeleton h-56"></div>
+          <div class="glass-card skeleton h-56"></div>
+          <div class="glass-card skeleton h-56"></div>
+        </div>
+      </section>
+
+      <!-- Patch Notes -->
+      <section class="mc-panel overflow-hidden">
+        <div class="mc-panel-bar flex flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-6">
+          <div class="flex items-start gap-2.5">
+            <span class="mc-head-notch mt-1.5" aria-hidden="true"></span>
+            <div>
+              <h2 id="notesTitle" class="mc-section-title">Release Notes</h2>
+              <p id="notesSub" class="font-mono text-[11px] text-[#8f9c96]">Loaded dynamically from GitHub Releases</p>
+            </div>
+          </div>
+          <button id="copyNotesLinkBtn" type="button" class="mc-btn mc-btn-stone px-3 py-1.5 text-xs">
+            Copy Release Link
+          </button>
+        </div>
+        <div class="p-5 sm:p-6">
+          <div id="notesBody" class="release-md text-sm text-[#cbd5d0]">
+            <div class="skeleton mb-2.5 h-4 w-2/3"></div>
+            <div class="skeleton mb-2.5 h-4 w-5/6"></div>
+            <div class="skeleton h-4 w-1/2"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Install Guide -->
+      <section class="mc-panel overflow-hidden">
+        <div class="mc-panel-bar flex flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-6">
+          <div class="flex items-start gap-2.5">
+            <span class="mc-head-notch mt-1.5" aria-hidden="true"></span>
+            <div>
+              <h2 class="mc-section-title">Quick Install Guide</h2>
+              <p class="font-mono text-[11px] text-[#8f9c96]">Commands match the selected release</p>
+            </div>
+          </div>
+          <div role="tablist" aria-label="Operating system install guide" class="mc-tablist inline-flex">
+            <button type="button" role="tab" data-guide="windows" aria-selected="true" class="guide-tab active px-3.5 py-1.5 text-xs font-medium">Windows</button>
+            <button type="button" role="tab" data-guide="linux" aria-selected="false" class="guide-tab px-3.5 py-1.5 text-xs font-medium">Linux</button>
+            <button type="button" role="tab" data-guide="macos" aria-selected="false" class="guide-tab px-3.5 py-1.5 text-xs font-medium">macOS</button>
+          </div>
+        </div>
+        <div class="p-5 sm:p-6">
+          <div id="guide-windows" class="guide-panel active grid gap-3 sm:grid-cols-3"></div>
+          <div id="guide-linux" class="guide-panel grid gap-3 sm:grid-cols-3"></div>
+          <div id="guide-macos" class="guide-panel grid gap-3 sm:grid-cols-3"></div>
+        </div>
+      </section>
+
+      <!-- All Release Assets & Source Code -->
+      <section id="all-assets" class="mc-panel overflow-hidden">
+        <div class="mc-panel-bar flex flex-wrap items-center justify-between gap-2 px-5 py-4 sm:px-6">
+          <div class="flex items-start gap-2.5">
+            <span class="mc-head-notch mt-1.5" aria-hidden="true"></span>
+            <div>
+              <h2 class="mc-section-title">All Assets &amp; Source Code</h2>
+              <p class="font-mono text-[11px] text-[#8f9c96]">Full file index mirroring the GitHub Release</p>
+            </div>
+          </div>
+          <span id="allAssetsCount" class="mc-tag mc-tag-stone">—</span>
+        </div>
+
+        <div class="overflow-x-auto px-5 py-4 sm:px-6">
+          <table class="mc-table w-full min-w-[660px] border-collapse text-left text-xs">
+            <thead>
+              <tr>
+                <th class="py-2.5 pr-4">File</th>
+                <th class="py-2.5 pr-4">Platform</th>
+                <th class="py-2.5 pr-4">Size</th>
+                <th class="py-2.5 pr-4">SHA-256</th>
+                <th class="py-2.5 pr-4">Downloads</th>
+                <th class="py-2.5 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="assetsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="mc-footer mt-4 py-6 text-xs text-[#8f9c96]">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 sm:px-6">
+      <div id="footerCopy" class="font-mono text-[11px]">Live GitHub Releases mirror</div>
+      <div class="flex flex-wrap gap-5 font-medium">
+        <a id="footerReleases" href="#" target="_blank" rel="noopener noreferrer" class="transition hover:text-[#34d399]">Releases</a>
+        <a id="footerRepo" href="#" target="_blank" rel="noopener noreferrer" class="transition hover:text-[#34d399]">Repository</a>
+        <a id="footerIssues" href="#" target="_blank" rel="noopener noreferrer" class="transition hover:text-[#34d399]">Issues</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Advancement-Style Toast Notification -->
+  <div id="toast" class="mc-toast pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 translate-y-4 opacity-0" role="status" aria-live="polite"></div>
+</body>
 </html>
