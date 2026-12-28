@@ -1,3 +1,14 @@
+<p align="center">
+  <img src="./ui/public/og-image.png" alt="NexusMC Core — Java & Bedrock Server Panel" width="100%" />
+</p>
+
+## App Showcase
+
+> *Preview below uses sample demo data.*
+
+<p align="center">
+  <img src="./ui/public/app-showcase.webp" alt="NexusMC Core Desktop Dashboard Showcase" width="100%" />
+</p>
 # NexusMC Core
 
 A native desktop server dashboard for hosting **Java Edition (`:25565`) & Bedrock Edition (`:19132`) Cross-Play Minecraft** servers using **PaperMC 26.x + Geyser-Spigot (NetherNet) + Floodgate + ViaVersion + Playit.gg**.
