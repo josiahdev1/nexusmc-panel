@@ -967,3 +967,9 @@ html {
         transition: none;
     }
 }
+
+/* Defer off-screen rendering for lower release panels */
+#mainContent > section:nth-child(n+3) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 380px;
+}
